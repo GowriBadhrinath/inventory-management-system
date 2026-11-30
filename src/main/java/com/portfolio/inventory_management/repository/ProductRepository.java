@@ -12,4 +12,8 @@ public interface ProductRepository
             //counts products assigned to a supplier.
             long countBySupplierId(Long id);
 
+            boolean existsBySku(String sku);
+
+        boolean existsBySkuAndProductIdNot(String sku, Long productId);
+
 }

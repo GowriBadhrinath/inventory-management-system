@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.portfolio.inventory_management.entity.PurchaseOrder;
 import com.portfolio.inventory_management.service.PurchaseOrderService;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api/purchase-orders")
@@ -55,4 +57,12 @@ public class PurchaseOrderController {
     public void deletePurchaseOrder(@PathVariable Long id) {
         purchaseOrderService.deletePurchaseOrder(id);
     }
+
+    //Stock transaction
+    // Place a purchase order
+    @PutMapping("/{id}/place")
+    public PurchaseOrder placePurchaseOrder(@PathVariable Long id) {
+        return purchaseOrderService.placePurchaseOrder(id);
+    }
+
 }

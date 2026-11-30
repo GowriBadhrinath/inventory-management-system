@@ -121,6 +121,35 @@ public PurchaseOrder addPurchaseOrder(PurchaseOrder purchaseOrder) {
         return purchaseOrderRepository.save(existingOrder);
     }
 
+
+
+    //Stock transacrion
+    // Place a purchase order with the supplier
+    public PurchaseOrder placePurchaseOrder(Long id) {
+
+        PurchaseOrder existingOrder = getPurchaseOrderById(id);
+
+        if (!"DRAFT".equals(existingOrder.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only draft purchase orders can be placed");
+        }
+
+        if (existingOrder.getItems() == null ||
+                existingOrder.getItems().isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cannot place a purchase order without items");
+        }
+
+        existingOrder.setStatus("ORDERED");
+
+        return purchaseOrderRepository.save(existingOrder);
+    }
+
+
+
+
     // Delete a purchase order
     public void deletePurchaseOrder(Long id) {
 

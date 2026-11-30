@@ -8,6 +8,13 @@ import org.springframework.web.bind.annotation.*;
 import com.portfolio.inventory_management.entity.Product;
 import com.portfolio.inventory_management.service.ProductService;
 
+import jakarta.validation.Valid;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+
+
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -20,7 +27,7 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@Valid @RequestBody Product product) {
         return productService.addProduct(product);
     }
 
@@ -38,8 +45,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public Product updateProduct(
             @PathVariable Long id,
-            @RequestBody Product product) {
-
+           @Valid @RequestBody Product product) {
         return productService.updateProduct(id, product);
     }
 
@@ -48,6 +54,14 @@ public class ProductController {
 @ResponseStatus(HttpStatus.NO_CONTENT)
 public void deleteProduct(@PathVariable Long id) {
     productService.deleteProduct(id);
+}
+
+@GetMapping("/paged")
+public Page<Product> getProductsWithPagination(
+        @PageableDefault(size = 5, sort = "productId")
+        Pageable pageable) {
+
+    return productService.getProductsWithPagination(pageable);
 }
 
 }
