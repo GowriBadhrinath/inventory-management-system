@@ -61,6 +61,7 @@ A RESTful Inventory Management System built with **Java, Spring Boot, Spring Dat
 | Swagger / OpenAPI | API documentation |
 | Postman | API testing |
 
+
 ## Project Structure
 
 ```text
@@ -92,4 +93,63 @@ http://localhost:8080/swagger-ui/index.html
 Swagger UI provides an interactive interface for exploring and testing the REST API endpoints.
 
 ---
+## Getting Started
+
+### Prerequisites
+- Java 25
+- Maven
+- MySQL
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/GowriBadhrinath/inventory-management-system.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd inventory-management-system
+```
+
+### 3. Configure MySQL
+
+Create a MySQL database for the application.
+
+Configure your database connection in `src/main/resources/application.properties`.
+
+Use environment variables for sensitive values such as database passwords. Do not commit passwords or other secrets to GitHub.
+
+### 4. Run the application
+
+```bash
+mvn spring-boot:run
+```
+
+The application will start at:
+
+```text
+http://localhost:8080
+```
+
+### 5. Run the tests
+
+```bash
+mvn clean test
+```
+
+## Future Enhancements
+
+- Product search and filtering
+- Additional reporting features
+- Deployment
+
+## Author
+
+**Gowri Badhrinath**
+
+GitHub: [GowriBadhrinath](https://github.com/GowriBadhrinath)
+
+---
+
 This project was developed as a hands-on learning experience to strengthen backend development skills using Java and Spring Boot.
